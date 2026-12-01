@@ -5,26 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Estatísticas | My Calendar</title>
 
-    <!-- Fonte do Design System (Roboto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-    <!-- Ícones do Bootstrap (instalados via npm) -->
     <link href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-    <!-- Bootstrap + estilos do projeto, compilados pelo Sass -->
     <link href="assets/css/main.css" rel="stylesheet" />
   </head>
 
   <body class="d-flex flex-column min-vh-100">
-    <!-- Cabeçalho -->
     <header class="sticky-top">
       <nav class="navbar bg-white border-bottom" aria-label="Menu principal">
         <div class="container-xl">
           <a class="navbar-brand fw-bold text-primary" href="index.html">My Calendar</a>
 
-          <!-- Menu do topo: só aparece a partir do lg (992px) -->
           <ul class="navbar-nav flex-row gap-4 ms-4 me-auto d-none d-lg-flex">
             <li class="nav-item">
               <a class="nav-link" href="index.html">Início</a>
@@ -40,12 +35,10 @@
       </nav>
     </header>
 
-    <!-- Conteúdo principal -->
     <main class="flex-grow-1 container-xl py-4">
       <h1 class="mb-1">Estatísticas</h1>
       <p class="text-body-secondary small mb-4">Visão geral dos seus eventos neste mês.</p>
 
-      <!-- Resumo: empilhado no celular, 3 colunas a partir do md (768px) -->
       <section class="row g-3 mb-4" aria-label="Resumo do mês">
         <div class="col-12 col-md-4">
           <article class="card card-resumo h-100">
@@ -90,12 +83,10 @@
         </div>
       </section>
 
-      <!-- Eventos por categoria -->
       <section class="card card-resumo">
         <div class="card-body">
           <h2 class="h5 fw-bold mb-4">Eventos por categoria</h2>
 
-          <!-- A largura de cada barra (style="width") é o dado da categoria; na Entrega 3 ela virá do JavaScript -->
           <ul class="lista-categorias list-unstyled d-flex flex-column gap-3 mb-0">
             <li class="categoria-trabalho">
               <div class="d-flex justify-content-between mb-1">
@@ -197,7 +188,6 @@
       </section>
     </main>
 
-    <!-- Rodapé -->
     <footer class="rodape border-top mt-auto">
       <div class="container-xl rodape-conteudo">
         <p class="mb-0 fw-medium">My Calendar © 2026</p>
@@ -209,7 +199,6 @@
       </div>
     </footer>
 
-    <!-- Menu do celular: some a partir do lg (992px) -->
     <nav class="barra-inferior border-top" aria-label="Menu do celular">
       <a class="barra-inferior-link" href="index.html">
         <i class="bi bi-house-door"></i>
@@ -225,7 +214,6 @@
       </a>
     </nav>
 
-    <!-- JavaScript do Bootstrap -->
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

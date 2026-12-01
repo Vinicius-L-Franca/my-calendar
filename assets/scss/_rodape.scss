@@ -3,9 +3,6 @@
   background-color: $cor-fundo;
 }
 
-// Layout do rodapé com Flexbox (CSS meu, sem classes do Bootstrap).
-// Mobile first: no celular, o nome e os links ficam um embaixo do outro;
-// a partir do md (768px), ficam lado a lado, um em cada ponta.
 .rodape-conteudo {
   display: flex;
   flex-direction: column;

@@ -5,26 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Novo Evento | My Calendar</title>
 
-    <!-- Fonte do Design System (Roboto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-    <!-- Ícones do Bootstrap (instalados via npm) -->
     <link href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-    <!-- Bootstrap + estilos do projeto, compilados pelo Sass -->
     <link href="assets/css/main.css" rel="stylesheet" />
   </head>
 
   <body class="d-flex flex-column min-vh-100">
-    <!-- Cabeçalho -->
     <header class="sticky-top">
       <nav class="navbar bg-white border-bottom" aria-label="Menu principal">
         <div class="container-xl">
           <a class="navbar-brand fw-bold text-primary" href="index.html">My Calendar</a>
 
-          <!-- Menu do topo: só aparece a partir do lg (992px) -->
           <ul class="navbar-nav flex-row gap-4 ms-4 me-auto d-none d-lg-flex">
             <li class="nav-item">
               <a class="nav-link" href="index.html">Início</a>
@@ -40,9 +35,7 @@
       </nav>
     </header>
 
-    <!-- Conteúdo principal -->
     <main class="flex-grow-1 container-xl py-4 py-md-5">
-      <!-- O formulário fica centralizado e mais estreito em telas maiores -->
       <div class="row justify-content-center">
         <div class="col-12 col-md-10 col-lg-8 col-xl-7">
           <section class="card border-0 shadow-sm">
@@ -63,7 +56,6 @@
                   />
                 </div>
 
-                <!-- Data ocupa a linha toda no celular; início e fim dividem a linha de baixo -->
                 <div class="row g-3 mb-3">
                   <div class="col-12 col-md-4">
                     <label class="form-label" for="data">Data</label>
@@ -114,7 +106,6 @@
                   </div>
                 </div>
 
-                <!-- Endereço: o CEP será consultado na API ViaCEP (Entrega 3) -->
                 <fieldset class="border-top pt-4">
                   <legend class="fs-6 fw-medium text-body-secondary text-uppercase mb-3">Local</legend>
 
@@ -147,7 +138,6 @@
                     </div>
                   </div>
 
-                  <!-- Bairro ocupa a linha toda no celular; cidade e UF dividem a linha de baixo -->
                   <div class="row g-3">
                     <div class="col-12 col-md-5">
                       <label class="form-label" for="bairro">Bairro</label>
@@ -164,7 +154,6 @@
                   </div>
                 </fieldset>
 
-                <!-- Botões: Cancelar volta para a lista -->
                 <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
                   <a class="btn btn-outline-secondary" href="index.html">Cancelar</a>
                   <button class="btn btn-primary" type="submit">Salvar evento</button>
@@ -176,7 +165,6 @@
       </div>
     </main>
 
-    <!-- Rodapé -->
     <footer class="rodape border-top mt-auto">
       <div class="container-xl rodape-conteudo">
         <p class="mb-0 fw-medium">My Calendar © 2026</p>
@@ -188,7 +176,6 @@
       </div>
     </footer>
 
-    <!-- Menu do celular: some a partir do lg (992px) -->
     <nav class="barra-inferior border-top" aria-label="Menu do celular">
       <a class="barra-inferior-link" href="index.html">
         <i class="bi bi-house-door"></i>
@@ -204,7 +191,6 @@
       </a>
     </nav>
 
-    <!-- JavaScript do Bootstrap -->
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

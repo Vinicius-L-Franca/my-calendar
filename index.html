@@ -5,26 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Início | My Calendar</title>
 
-    <!-- Fonte do Design System (Roboto) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-    <!-- Ícones do Bootstrap (instalados via npm) -->
     <link href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-    <!-- Bootstrap + estilos do projeto, compilados pelo Sass -->
     <link href="assets/css/main.css" rel="stylesheet" />
   </head>
 
   <body class="d-flex flex-column min-vh-100">
-    <!-- Cabeçalho -->
     <header class="sticky-top">
       <nav class="navbar bg-white border-bottom" aria-label="Menu principal">
         <div class="container-xl">
           <a class="navbar-brand fw-bold text-primary" href="index.html">My Calendar</a>
 
-          <!-- Menu do topo: só aparece a partir do lg (992px) -->
           <ul class="navbar-nav flex-row gap-4 ms-4 me-auto d-none d-lg-flex">
             <li class="nav-item">
               <a class="nav-link active" aria-current="page" href="index.html">Início</a>
@@ -40,9 +35,7 @@
       </nav>
     </header>
 
-    <!-- Conteúdo principal -->
     <main class="flex-grow-1 container-xl py-4">
-      <!-- Banner com imagem responsiva -->
       <section class="banner mb-4">
         <img
           class="banner-imagem"
@@ -59,7 +52,6 @@
         </div>
       </section>
 
-      <!-- Busca e filtro -->
       <div class="row g-3 mb-4">
         <div class="col-12 col-md-8">
           <div class="input-group">
@@ -79,7 +71,6 @@
         </div>
       </div>
 
-      <!-- Lista de eventos: 1 coluna no celular, 2 a partir do sm e 3 a partir do lg -->
       <div class="row g-4">
         <div class="col-12 col-sm-6 col-lg-4">
           <article class="card card-evento categoria-trabalho h-100">
@@ -261,7 +252,6 @@
           </article>
         </div>
 
-        <!-- Exemplo de evento já concluído -->
         <div class="col-12 col-sm-6 col-lg-4">
           <article class="card card-evento categoria-estudos concluido h-100">
             <div class="card-body">
@@ -307,7 +297,6 @@
           </article>
         </div>
 
-        <!-- Atalho para criar um evento -->
         <div class="col-12 col-sm-6 col-lg-4">
           <a
             class="card card-adicionar h-100 d-flex flex-column align-items-center justify-content-center"
@@ -320,7 +309,6 @@
       </div>
     </main>
 
-    <!-- Rodapé -->
     <footer class="rodape border-top mt-auto">
       <div class="container-xl rodape-conteudo">
         <p class="mb-0 fw-medium">My Calendar © 2026</p>
@@ -332,7 +320,6 @@
       </div>
     </footer>
 
-    <!-- Menu do celular: some a partir do lg (992px) -->
     <nav class="barra-inferior border-top" aria-label="Menu do celular">
       <a class="barra-inferior-link ativo" aria-current="page" href="index.html">
         <i class="bi bi-house-door"></i>
@@ -348,7 +335,6 @@
       </a>
     </nav>
 
-    <!-- Modal de confirmação: aberto pelo item "Excluir" dos cards -->
     <div class="modal fade" id="modal-excluir" tabindex="-1" aria-labelledby="modal-excluir-titulo" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -365,7 +351,6 @@
       </div>
     </div>
 
-    <!-- JavaScript do Bootstrap (dropdown e modal) -->
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>

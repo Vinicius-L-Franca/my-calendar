@@ -1,4 +1,3 @@
-// Cards com os números do mês (estatisticas.html)
 .card-resumo {
   @include sombra-card;
 }
@@ -15,7 +14,6 @@
   font-weight: $peso-negrito;
 }
 
-// Lista "Eventos por categoria"
 .bolinha {
   display: inline-block;
   width: px-para-rem(12px);
