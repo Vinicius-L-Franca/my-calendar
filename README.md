@@ -4,7 +4,7 @@
 
 Este projeto tem como objetivo implementar uma agenda pessoal web, em que o usuário cria, visualiza, edita e exclui seus compromissos. Os eventos aparecem como cards coloridos por categoria, com busca, filtro, marcação de conclusão, recorrência, endereço preenchido pelo CEP e uma página de estatísticas.
 
-O frontend da aplicação foi desenvolvido com HTML, Sass (Bootstrap) e JavaScript, e o backend será simulado pela implementação de uma API Fake, usando o JSON Server.
+O frontend da aplicação foi desenvolvido com HTML, Sass (Bootstrap) e JavaScript, e o backend é simulado por uma API Fake, usando o JSON Server.
 
 ## 📚 Documentação do Projeto
 
@@ -20,15 +20,20 @@ Para entender as regras de negócio, o escopo e a arquitetura técnica da aplica
 
 ## 🌐 Site em Produção - GitHub Pages
 
-A partir da Entrega 3.
+- [https://vinicius-l-franca.github.io/my-calendar/](https://vinicius-l-franca.github.io/my-calendar/)
+
+O site no ar busca os eventos no JSON Server do computador de quem o abre (`http://localhost:3000`). Sem o JSON Server ligado, as páginas avisam que não conseguiram carregar os eventos; as APIs públicas continuam funcionando.
 
 ## 💻 Tecnologias e Dependências
 
 - **Framework CSS:** Bootstrap 5.3.8, personalizado com Sass
 - **Ícones:** Bootstrap Icons
-- **JavaScript:**
-  - **JQuery** - Para realizar animações e manipulação do DOM.
-  - **JSON Server** - Para simular uma API REST.
+- **JavaScript:** módulos ES (`import`/`export`), um arquivo por responsabilidade
+  - **jQuery 4.0.0** - Para manipular o DOM, tratar os eventos e fazer as animações.
+  - **jQuery Mask Plugin 1.14.16** - Para a máscara do CEP no formulário.
+  - **JSON Server 1.0.0-beta.15** - Para simular uma API REST a partir do `db.json`.
+- **Web Storage:** `localStorage`, para lembrar os filtros escolhidos na página inicial
+- **Bibliotecas no navegador:** Bootstrap (JavaScript), Bootstrap Icons, jQuery e jQuery Mask Plugin vêm do CDN jsDelivr, nas mesmas versões do `package.json`
 - **APIs públicas:** ViaCEP (endereço a partir do CEP) e Date Nager (feriados nacionais)
 
 ## ✅ Checklist | Indicadores de Desempenho (ID) dos Resultados de Aprendizagem (RA)
@@ -48,29 +53,29 @@ A partir da Entrega 3.
 
 #### RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente.
 
-- [ ] ID 11 - Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
-- [ ] ID 12 - Aplica expressões regulares (REGEX) para validações customizadas (e-mail, telefone, datas, etc.)
-- [ ] ID 13 - Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
-- [ ] ID 14 - Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
+- [x] ID 11 - Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
+- [x] ID 12 - Aplica expressões regulares (REGEX) para validações customizadas (e-mail, telefone, datas, etc.)
+- [x] ID 13 - Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
+- [x] ID 14 - Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
 
 #### RA3 - Aplicar ferramentas para otimização do processo de desenvolvimento web.
 
 - [x] ID 15 - Configura ambiente com Node.js e NPM para gerenciamento de pacotes e dependências.
 - [x] ID 16 - Utiliza boas práticas de versionamento no Git/GitHub (branch main ou branches específicos, uso de .gitignore).
-- [ ] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
-- [ ] ID 18 - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
+- [x] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
+- [x] ID 18 - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
 - [ ] ID 19 - Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
 
 #### RA4 - Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade de páginas web.
 
-- [ ] ID 20 - Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos)
-- [ ] ID 21 - Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
+- [x] ID 20 - Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos)
+- [x] ID 21 - Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
 
 #### RA5 - Efetuar requisições assíncronas para uma API fake e APIs públicas, permitindo a obtenção e manipulação de dados dinamicamente.
 
-- [ ] ID 22 - Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
-- [ ] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
-- [ ] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
+- [x] ID 22 - Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
+- [x] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
+- [x] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
 
 ## 🚀 Manual de execução
 
@@ -79,11 +84,16 @@ A partir da Entrega 3.
 - Abrir um terminal no VS Code, apontando para a pasta raiz do projeto
 - Instalar as dependências contidas no `package.json`
   - Comando: `npm i`
-- Abrir o `index.html` com a extensão **Live Server** do VS Code
+- Ligar a API Fake (JSON Server), que lê e grava os eventos no arquivo `db.json`
+  - Comando: `npm run api` (deixe esse terminal aberto; a API fica em `http://localhost:3000/eventos`)
+- Abrir o `index.html` da raiz com a extensão **Live Server** do VS Code
+  - Ele redireciona para `app/index.html`, a página inicial
   - O CSS já vem compilado em `assets/css/main.css`; não é preciso rodar o Sass só para ver o site
+  - O `.vscode/settings.json` manda o Live Server ignorar o `db.json`; sem isso, a página recarregaria sozinha a cada evento salvo
 - Para alterar os estilos, editar os arquivos de `assets/scss/` e gerar o CSS de novo
   - Comando: `npm run sass` (ou `npm run sass:watch`, que recompila a cada alteração)
-- A API Fake (JSON Server) entra a partir da Entrega 3, com o comando para executá-la
+- Para ver o site no ar com os seus dados, deixe o `npm run api` ligado e abra o endereço do GitHub Pages
+  - Na primeira vez, o navegador pode pedir permissão para o site acessar a rede local: permita
 
 ## 📱 Telas da aplicação
 
