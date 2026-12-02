@@ -9,26 +9,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-    <link href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-    <link href="assets/css/main.css" rel="stylesheet" />
+    <link href="../../../assets/css/main.css" rel="stylesheet" />
   </head>
 
   <body class="d-flex flex-column min-vh-100">
     <header class="sticky-top">
       <nav class="navbar bg-white border-bottom" aria-label="Menu principal">
         <div class="container-xl">
-          <a class="navbar-brand fw-bold text-primary" href="index.html">My Calendar</a>
+          <a class="navbar-brand fw-bold text-primary" href="../../index.html">My Calendar</a>
 
           <ul class="navbar-nav flex-row gap-4 ms-4 me-auto d-none d-lg-flex">
             <li class="nav-item">
-              <a class="nav-link" href="index.html">Início</a>
+              <a class="nav-link" href="../../index.html">Início</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="evento.html">Novo Evento</a>
+              <a class="nav-link" href="../evento/index.html">Novo Evento</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="estatisticas.html">Estatísticas</a>
+              <a class="nav-link active" aria-current="page" href="index.html">Estatísticas</a>
             </li>
           </ul>
         </div>
@@ -37,9 +37,11 @@
 
     <main class="flex-grow-1 container-xl py-4">
       <h1 class="mb-1">Estatísticas</h1>
-      <p class="text-body-secondary small mb-4">Visão geral dos seus eventos neste mês.</p>
+      <p class="text-body-secondary small mb-4">Visão geral de todos os seus eventos.</p>
 
-      <section class="row g-3 mb-4" aria-label="Resumo do mês">
+      <div id="avisos"></div>
+
+      <section class="row g-3 mb-4" aria-label="Resumo da agenda">
         <div class="col-12 col-md-4">
           <article class="card card-resumo h-100">
             <div class="card-body">
@@ -47,11 +49,8 @@
                 <h2 class="card-resumo-titulo">Total de eventos</h2>
                 <i class="bi bi-calendar3 text-secondary fs-5"></i>
               </div>
-              <p class="card-resumo-numero mb-1">84</p>
-              <p class="text-success small mb-0">
-                <i class="bi bi-graph-up-arrow me-1"></i>
-                12% a mais que no mês passado
-              </p>
+              <p class="card-resumo-numero mb-1" id="total-eventos">–</p>
+              <p class="text-body-secondary small mb-0" id="total-mes"></p>
             </div>
           </article>
         </div>
@@ -63,8 +62,8 @@
                 <h2 class="card-resumo-titulo">Concluídos</h2>
                 <i class="bi bi-check2-circle text-secondary fs-5"></i>
               </div>
-              <p class="card-resumo-numero mb-1">65</p>
-              <p class="text-body-secondary small mb-0">77% de taxa de conclusão</p>
+              <p class="card-resumo-numero mb-1" id="total-concluidos">–</p>
+              <p class="text-success small mb-0" id="taxa-conclusao"></p>
             </div>
           </article>
         </div>
@@ -76,8 +75,8 @@
                 <h2 class="card-resumo-titulo">Pendentes</h2>
                 <i class="bi bi-clock text-secondary fs-5"></i>
               </div>
-              <p class="card-resumo-numero mb-1">19</p>
-              <p class="text-body-secondary small mb-0">Nos próximos 7 dias</p>
+              <p class="card-resumo-numero mb-1" id="total-pendentes">–</p>
+              <p class="text-body-secondary small mb-0" id="pendentes-semana"></p>
             </div>
           </article>
         </div>
@@ -87,106 +86,25 @@
         <div class="card-body">
           <h2 class="h5 fw-bold mb-4">Eventos por categoria</h2>
 
-          <ul class="lista-categorias list-unstyled d-flex flex-column gap-3 mb-0">
-            <li class="categoria-trabalho">
-              <div class="d-flex justify-content-between mb-1">
-                <span>
-                  <span class="bolinha me-2"></span>
-                  Trabalho
-                </span>
-                <span class="text-body-secondary small">45 (54%)</span>
-              </div>
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Trabalho"
-                aria-valuenow="54"
-                aria-valuemin="0"
-                aria-valuemax="100"
-              >
-                <div class="progress-bar" style="width: 54%"></div>
-              </div>
-            </li>
-            <li class="categoria-pessoal">
-              <div class="d-flex justify-content-between mb-1">
-                <span>
-                  <span class="bolinha me-2"></span>
-                  Pessoal
-                </span>
-                <span class="text-body-secondary small">21 (25%)</span>
-              </div>
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Pessoal"
-                aria-valuenow="25"
-                aria-valuemin="0"
-                aria-valuemax="100"
-              >
-                <div class="progress-bar" style="width: 25%"></div>
-              </div>
-            </li>
-            <li class="categoria-estudos">
-              <div class="d-flex justify-content-between mb-1">
-                <span>
-                  <span class="bolinha me-2"></span>
-                  Estudos
-                </span>
-                <span class="text-body-secondary small">9 (11%)</span>
-              </div>
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Estudos"
-                aria-valuenow="11"
-                aria-valuemin="0"
-                aria-valuemax="100"
-              >
-                <div class="progress-bar" style="width: 11%"></div>
-              </div>
-            </li>
-            <li class="categoria-saude">
-              <div class="d-flex justify-content-between mb-1">
-                <span>
-                  <span class="bolinha me-2"></span>
-                  Saúde
-                </span>
-                <span class="text-body-secondary small">6 (7%)</span>
-              </div>
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Saúde"
-                aria-valuenow="7"
-                aria-valuemin="0"
-                aria-valuemax="100"
-              >
-                <div class="progress-bar" style="width: 7%"></div>
-              </div>
-            </li>
-            <li class="categoria-outro">
-              <div class="d-flex justify-content-between mb-1">
-                <span>
-                  <span class="bolinha me-2"></span>
-                  Outro
-                </span>
-                <span class="text-body-secondary small">3 (4%)</span>
-              </div>
-              <div
-                class="progress"
-                role="progressbar"
-                aria-label="Outro"
-                aria-valuenow="4"
-                aria-valuemin="0"
-                aria-valuemax="100"
-              >
-                <div class="progress-bar" style="width: 4%"></div>
-              </div>
-            </li>
-          </ul>
+          <ul class="lista-categorias list-unstyled d-flex flex-column gap-3 mb-0" id="lista-categorias"></ul>
         </div>
       </section>
     </main>
+
+    <template id="modelo-categoria">
+      <li>
+        <div class="d-flex justify-content-between mb-1">
+          <span>
+            <span class="bolinha me-2"></span>
+            <span class="nome-categoria"></span>
+          </span>
+          <span class="text-body-secondary small contagem-categoria"></span>
+        </div>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar"></div>
+        </div>
+      </li>
+    </template>
 
     <footer class="rodape border-top mt-auto">
       <div class="container-xl rodape-conteudo">
@@ -200,20 +118,22 @@
     </footer>
 
     <nav class="barra-inferior border-top" aria-label="Menu do celular">
-      <a class="barra-inferior-link" href="index.html">
+      <a class="barra-inferior-link" href="../../index.html">
         <i class="bi bi-house-door"></i>
         <span>Início</span>
       </a>
-      <a class="barra-inferior-link" href="evento.html">
+      <a class="barra-inferior-link" href="../evento/index.html">
         <i class="bi bi-plus-circle"></i>
         <span>Novo</span>
       </a>
-      <a class="barra-inferior-link ativo" aria-current="page" href="estatisticas.html">
+      <a class="barra-inferior-link ativo" aria-current="page" href="index.html">
         <i class="bi bi-bar-chart-line"></i>
         <span>Estatísticas</span>
       </a>
     </nav>
 
-    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="estatisticas.js"></script>
   </body>
 </html>

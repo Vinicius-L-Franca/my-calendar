@@ -9,26 +9,26 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
 
-    <link href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-    <link href="assets/css/main.css" rel="stylesheet" />
+    <link href="../../../assets/css/main.css" rel="stylesheet" />
   </head>
 
   <body class="d-flex flex-column min-vh-100">
     <header class="sticky-top">
       <nav class="navbar bg-white border-bottom" aria-label="Menu principal">
         <div class="container-xl">
-          <a class="navbar-brand fw-bold text-primary" href="index.html">My Calendar</a>
+          <a class="navbar-brand fw-bold text-primary" href="../../index.html">My Calendar</a>
 
           <ul class="navbar-nav flex-row gap-4 ms-4 me-auto d-none d-lg-flex">
             <li class="nav-item">
-              <a class="nav-link" href="index.html">Início</a>
+              <a class="nav-link" href="../../index.html">Início</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="evento.html">Novo Evento</a>
+              <a class="nav-link active" aria-current="page" href="index.html">Novo Evento</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="estatisticas.html">Estatísticas</a>
+              <a class="nav-link" href="../estatisticas/index.html">Estatísticas</a>
             </li>
           </ul>
         </div>
@@ -40,10 +40,10 @@
         <div class="col-12 col-md-10 col-lg-8 col-xl-7">
           <section class="card border-0 shadow-sm">
             <div class="card-body p-4 p-md-5">
-              <h1 class="mb-1">Novo evento</h1>
+              <h1 class="mb-1" id="titulo-pagina">Novo evento</h1>
               <p class="text-body-secondary small mb-4">Preencha os dados abaixo para agendar um compromisso.</p>
 
-              <form id="form-evento">
+              <form id="form-evento" novalidate>
                 <div class="mb-3">
                   <label class="form-label" for="titulo">Título do evento</label>
                   <input
@@ -53,21 +53,27 @@
                     type="text"
                     placeholder="Ex: Reunião de planejamento"
                     required
+                    minlength="3"
+                    maxlength="100"
                   />
+                  <div class="invalid-feedback">Informe um título de 3 a 100 caracteres.</div>
                 </div>
 
                 <div class="row g-3 mb-3">
                   <div class="col-12 col-md-4">
                     <label class="form-label" for="data">Data</label>
                     <input class="form-control" id="data" name="data" type="date" required />
+                    <div class="invalid-feedback">Escolha a data do evento.</div>
                   </div>
                   <div class="col-6 col-md-4">
                     <label class="form-label" for="hora-inicio">Início</label>
                     <input class="form-control" id="hora-inicio" name="horaInicio" type="time" required />
+                    <div class="invalid-feedback">Informe a hora de início.</div>
                   </div>
                   <div class="col-6 col-md-4">
                     <label class="form-label" for="hora-fim">Fim</label>
                     <input class="form-control" id="hora-fim" name="horaFim" type="time" required />
+                    <div class="invalid-feedback">Informe uma hora de fim depois do início.</div>
                   </div>
                 </div>
 
@@ -78,6 +84,7 @@
                     id="descricao"
                     name="descricao"
                     rows="3"
+                    maxlength="500"
                     placeholder="Detalhes do evento (opcional)"
                   ></textarea>
                 </div>
@@ -93,6 +100,7 @@
                       <option value="estudos">Estudos</option>
                       <option value="outro">Outro</option>
                     </select>
+                    <div class="invalid-feedback">Escolha uma categoria.</div>
                   </div>
                   <div class="col-12 col-md-6">
                     <label class="form-label" for="recorrencia">Recorrência</label>
@@ -103,60 +111,123 @@
                       <option value="mensal">Mensalmente</option>
                       <option value="anual">Anualmente</option>
                     </select>
+
+                    <div class="mt-3" id="grupo-data-fim" style="display: none">
+                      <label class="form-label" for="data-fim-recorrencia">Repetir até</label>
+                      <input
+                        class="form-control"
+                        id="data-fim-recorrencia"
+                        name="dataFimRecorrencia"
+                        type="date"
+                        required
+                        disabled
+                      />
+                      <div class="invalid-feedback">Informe até quando o evento se repete, depois da data dele.</div>
+                    </div>
                   </div>
                 </div>
 
                 <fieldset class="border-top pt-4">
                   <legend class="fs-6 fw-medium text-body-secondary text-uppercase mb-3">Local</legend>
 
-                  <div class="row g-3 mb-3">
-                    <div class="col-12 col-md-5">
-                      <label class="form-label" for="cep">CEP</label>
-                      <div class="input-group">
+                  <div class="mb-3">
+                    <div class="form-check form-check-inline">
+                      <input
+                        class="form-check-input"
+                        id="modalidade-presencial"
+                        name="modalidade"
+                        type="radio"
+                        value="presencial"
+                        checked
+                      />
+                      <label class="form-check-label" for="modalidade-presencial">Presencial</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input
+                        class="form-check-input"
+                        id="modalidade-online"
+                        name="modalidade"
+                        type="radio"
+                        value="online"
+                      />
+                      <label class="form-check-label" for="modalidade-online">Online</label>
+                    </div>
+                  </div>
+
+                  <fieldset id="grupo-endereco">
+                    <div class="row g-3 mb-3">
+                      <div class="col-12 col-md-5">
+                        <label class="form-label" for="cep">CEP</label>
+                        <div class="input-group has-validation">
+                          <input
+                            class="form-control"
+                            id="cep"
+                            name="cep"
+                            type="text"
+                            inputmode="numeric"
+                            maxlength="9"
+                            placeholder="00000-000"
+                          />
+                          <button
+                            class="btn btn-outline-secondary"
+                            id="botao-buscar-cep"
+                            type="button"
+                            aria-label="Buscar CEP"
+                          >
+                            <i class="bi bi-search"></i>
+                          </button>
+                          <div class="invalid-feedback">Digite o CEP completo, no formato 00000-000.</div>
+                        </div>
+                        <div class="form-text" id="cep-status"></div>
+                      </div>
+                      <div class="col-12 col-md-7">
+                        <label class="form-label" for="logradouro">Logradouro</label>
                         <input
                           class="form-control"
-                          id="cep"
-                          name="cep"
+                          id="logradouro"
+                          name="logradouro"
                           type="text"
-                          maxlength="9"
-                          placeholder="00000-000"
+                          placeholder="Rua, avenida..."
                         />
-                        <button class="btn btn-outline-secondary" type="button" aria-label="Buscar CEP">
-                          <i class="bi bi-search"></i>
-                        </button>
                       </div>
                     </div>
-                    <div class="col-12 col-md-7">
-                      <label class="form-label" for="logradouro">Logradouro</label>
-                      <input
-                        class="form-control"
-                        id="logradouro"
-                        name="logradouro"
-                        type="text"
-                        placeholder="Rua, avenida..."
-                      />
-                    </div>
-                  </div>
 
-                  <div class="row g-3">
-                    <div class="col-12 col-md-5">
-                      <label class="form-label" for="bairro">Bairro</label>
-                      <input class="form-control" id="bairro" name="bairro" type="text" placeholder="Ex: Centro" />
+                    <div class="row g-3">
+                      <div class="col-12 col-md-5">
+                        <label class="form-label" for="bairro">Bairro</label>
+                        <input class="form-control" id="bairro" name="bairro" type="text" placeholder="Ex: Centro" />
+                      </div>
+                      <div class="col-8 col-md-5">
+                        <label class="form-label" for="cidade">Cidade</label>
+                        <input class="form-control" id="cidade" name="cidade" type="text" placeholder="Ex: Curitiba" />
+                      </div>
+                      <div class="col-4 col-md-2">
+                        <label class="form-label" for="uf">UF</label>
+                        <input
+                          class="form-control"
+                          id="uf"
+                          name="uf"
+                          type="text"
+                          maxlength="2"
+                          pattern="[A-Za-z]{2}"
+                          placeholder="PR"
+                        />
+                        <div class="invalid-feedback">Use a sigla, com 2 letras.</div>
+                      </div>
                     </div>
-                    <div class="col-8 col-md-5">
-                      <label class="form-label" for="cidade">Cidade</label>
-                      <input class="form-control" id="cidade" name="cidade" type="text" placeholder="Ex: Curitiba" />
-                    </div>
-                    <div class="col-4 col-md-2">
-                      <label class="form-label" for="uf">UF</label>
-                      <input class="form-control" id="uf" name="uf" type="text" maxlength="2" placeholder="PR" />
-                    </div>
-                  </div>
+                  </fieldset>
                 </fieldset>
 
-                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
-                  <a class="btn btn-outline-secondary" href="index.html">Cancelar</a>
-                  <button class="btn btn-primary" type="submit">Salvar evento</button>
+                <div class="form-check mt-4">
+                  <input class="form-check-input" id="concluido" name="concluido" type="checkbox" />
+                  <label class="form-check-label" for="concluido">Este evento já foi concluído</label>
+                </div>
+
+                <div class="mt-4" id="avisos"></div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                  <a class="btn btn-outline-secondary" href="../../index.html">Cancelar</a>
+                  <button class="btn btn-primary" id="botao-salvar" type="submit">Salvar evento</button>
                 </div>
               </form>
             </div>
@@ -177,20 +248,23 @@
     </footer>
 
     <nav class="barra-inferior border-top" aria-label="Menu do celular">
-      <a class="barra-inferior-link" href="index.html">
+      <a class="barra-inferior-link" href="../../index.html">
         <i class="bi bi-house-door"></i>
         <span>Início</span>
       </a>
-      <a class="barra-inferior-link ativo" aria-current="page" href="evento.html">
+      <a class="barra-inferior-link ativo" aria-current="page" href="index.html">
         <i class="bi bi-plus-circle"></i>
         <span>Novo</span>
       </a>
-      <a class="barra-inferior-link" href="estatisticas.html">
+      <a class="barra-inferior-link" href="../estatisticas/index.html">
         <i class="bi bi-bar-chart-line"></i>
         <span>Estatísticas</span>
       </a>
     </nav>
 
-    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@4.0.0/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-mask-plugin@1.14.16/dist/jquery.mask.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="evento.js"></script>
   </body>
 </html>
